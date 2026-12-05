@@ -1,9 +1,8 @@
-from django.contrib import admin
 from django.urls import path, include
+from . import views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('contas/', include('django.contrib.auth.urls')),
     path('accounts/', include('allauth.urls')),
-    path('', include('desejos.urls')),
+    # Coloque aqui apenas as rotas das views do app desejos, por exemplo:
+    # path('', views.index, name='index'),
 ]
