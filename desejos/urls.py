@@ -1,8 +1,9 @@
-from django.urls import path
-from . import views
+from django.contrib import admin
+from django.urls import path, include
 
 urlpatterns = [
-    path('', views.lista_desejos, name='lista_desejos'),
-    path('adicionar/', views.adicionar_produto, name='adicionar_produto'),
-    path('tema/<str:tema_nome>/', views.mudar_tema, name='mudar_tema'),
+    path('admin/', admin.site.urls),
+    path('contas/', include('django.contrib.auth.urls')),
+    path('accounts/', include('allauth.urls')),
+    path('', include('desejos.urls')),
 ]
